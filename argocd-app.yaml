@@ -1,18 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ./argocd-app
+  name: time-printer
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/NoonMutaz/devopsproject1.git'
+    repoURL: https://github.com/NoonMutaz/devopsproject1.git
     targetRevision: HEAD
     path: complete-devops-project-time-printer
   destination:
-    server: 'https://kubernetes.default.svc'
+    server: https://kubernetes.default.svc
     namespace: default
-    scyncPolicy:
-      automated:
-        prune: true
-        selfHeal: true
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
