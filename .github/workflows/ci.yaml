@@ -33,3 +33,10 @@ jobs:
           tags: |
             noonzdeve/myapp:latest
             noonzdeve/myapp:${{ github.sha }}
+
+      - name: Update Helm Chart with new image tag
+        run: |
+          sed -i "s/^  tag:.*/  tag: ${{ github.sha }}/" ./complete-devops-project-time-printer/values.yaml
+          git add ./complete-devops-project-time-printer/values.yaml
+          git commit -m "Update Helm chart with new image tag ${{ github.sha }}"
+          git push
